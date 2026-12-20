@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     assert '891,2 A je Phase' in form.locator('output').inner_text()
     form.get_by_role('button',name='Berechneten Abschnitt merken').click()
     select('method','tray')
-    assert 'Kein Faber-Grundwert' in form.locator('.cable-help').inner_text()
+    assert 'Kein Faber-Grundwert' in form.locator('fieldset:not(.cable-route) .cable-help').inner_text()
     form.get_by_role('button',name='Ungeprüften Abschnitt merken').click()
     assert 'Kein Streckenwert' in form.locator('.segments').inner_text()
     form.get_by_role('button',name='Entfernen').last.click()
