@@ -14,5 +14,5 @@ test('Grenzen und Schreibweise',()=>{
   for(const [i,j,k,v] of [[0,0,'R','0'],[0,2,'I','0'],[1,1,'c','1,01'],[3,0,'A','0'],[4,1,'r','1\n0'],[4,0,'r','2']])
     assert.throws(()=>calculate(tools[i][3][j],{...data,[k]:v}))
   assert.equal(calculate(tools[2][3][0],{...data,c:'0'}).result,0)
-  assert.equal(calculate(tools[5][3][1],{x:'1'},'m','µ').result,1000.0000000000001)
+  assert.ok(Math.abs(calculate(tools[5][3][1],{x:'1'},'m','µ').result-1000)<1e-10)
 })

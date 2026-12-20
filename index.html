@@ -1,49 +1,30 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Toolbox</title>
-<link rel="stylesheet" href="style.css?v=8"><body>
-
-    <h1>E-Toolbox</h1>
-    <p>Deine elektrotechnischen Hilfsmittel.</p>
-
-    <h2>Rechner</h2>
-
-    <div class="tool-grid">
-
-   <button onclick="ohmschesGesetz()">
-    Ohmsches Gesetz
-</button>
-
-    <button>Leistungsberechnung</button>
-
-    <button>Spannungsfall</button>
-
-    <button>Drehstrom</button>
-
-</div>
-
-<section id="ohm-rechner" hidden>
-
-    <h2>Ohmsches Gesetz</h2>
-
-    <label for="spannung">Spannung U (V)</label>
-    <input type="number" id="spannung" step="any">
-
-    <label for="widerstand">Widerstand R (Ω)</label>
-    <input type="number" id="widerstand" step="any">
-
-    <button onclick="berechneStrom()">
-        Berechnen
-    </button>
-
-    <p id="ergebnis"></p>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17191c">
+<title>E-Toolbox</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="180.png">
+<link rel="icon" href="192.png">
+<link rel="stylesheet" href="style.css">
+<header><div><img src="192.png" width="38" alt="">E-Toolbox<button id="update" hidden>Update laden</button><small id="status">Webversion</small></div></header>
+<main>
+<nav aria-label="Werkzeuge"></nav>
+<section>
+<h1></h1>
+<p id="note"></p>
+<form>
+<div id="options"></div>
+<div id="inputs"></div>
+<div id="actions"><button class="primary">Berechnen　 →</button><button type="reset">Zurücksetzen</button></div>
+<output aria-live="polite"></output>
+</form>
+<div id="reference"></div>
+<details><summary>Installation &amp; Hinweise</summary>
+<p>In Safari über „Teilen“ → „Zum Home-Bildschirm“ installieren. Nach „Offline bereit“ auch ohne Netz nutzbar. Updates laden alle offenen App-Fenster neu.</p>
+<p>Beispielwerte vor Verwendung prüfen. Ergebnisse gerundet auf bis zu zehn signifikante Stellen. Nur Beträge. Keine Prüfung der normgerechten Auslegung.</p></details>
 </section>
-<script src="script.js?v=6"></script>
-
-</body>
+</main>
+<script type="module" src="script.js"></script>
 </html>

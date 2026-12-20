@@ -68,7 +68,7 @@ export function calculate(mode, raw, from='–', to='k') {
       '1 / ('+values.map(v=>'1/'+format(v)+' Ω⁻¹').join(' + ')+')' :
       values.map(v=>format(v)+' Ω').join(' + ')
   } else {
-    step=formula.replace(/[UIRLρAc]/g,k=>format(values[keys.indexOf(k)])+' '+fields[k][1])
+    step=formula.replace(/[UIRLρAc]/g,k=>'('+format(values[keys.indexOf(k)])+(fields[k][1]?' '+fields[k][1]:'')+')')
   }
   const result=fn(...values)
   if(!Number.isFinite(result)) throw Error('Wertebereich überschritten.')

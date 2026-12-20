@@ -1,79 +1,43 @@
-
-/* Allgemeine Seitengestaltung */
-
-body {
-    background-color: #101216;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 24px;
-}
-
-/* Hauptüberschrift */
-
-h1 {
-    color: #f5bd32;
-    font-size: 32px;
-    margin-bottom: 8px;
-}
-
-/* Beschreibung */
-
-p {
-    color: #9ca3af;
-    font-size: 16px;
-}
-
-/* Zwischenüberschrift */
-
-h2 {
-    font-size: 22px;
-    margin-top: 32px;
-}
-
-/* Schaltflächen */
-
-button {
-    background-color: #1c2028;
-    color: #ffffff;
-    border: 1px solid #343a44;
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 12px;
-    width: 100%;
-    font-size: 16px;
-    text-align: left;
-    cursor: pointer;
-}
-
-/* Beim Antippen */
-
-button:active {
-    background-color: #343a44;
-    border-color: #f5bd32;
-}
-/* Kachelanordnung */
-
-.tool-grid {
-    display: grid;
-grid-template-columns: repeat(2, minmax(0, 1fr));    gap: 16px;
-}
-
-.tool-grid button {
-    min-height: 120px;
-    margin-bottom: 0;
-    box-sizing: border-box;
-}
-/* Optimierung für kleine Bildschirme */
-
-.tool-grid button {
-    min-height: 120px;
-    margin-bottom: 0;
-    box-sizing: border-box;
-    padding: 12px;
-    font-size: 14px;
-    text-align: center;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    min-width: 0;
+*{box-sizing:border-box}
+:root{color-scheme:dark;--yellow:#ffcf32;--line:#393d43}
+body{margin:0;background:#17191c;color:#f5f6f7;font:16px/1.5 system-ui,sans-serif}
+header{background:#202327;border-bottom:1px solid var(--line)}
+header div,main{max-width:1080px;margin:auto;padding:20px 4%;display:flex;align-items:center;gap:14px}
+header div{font-weight:750;font-size:21px;letter-spacing:-.6px}
+header small{margin-left:auto;color:#bec6ca;font:13px system-ui}
+main{align-items:start;gap:5%;padding-top:48px}
+nav{display:grid;gap:6px;min-width:232px}
+button,input,textarea,select{font:inherit;border:1px solid transparent;border-radius:10px;padding:13px;color:inherit;background:transparent;min-height:48px}
+button{cursor:pointer;font-size:15px;font-weight:600}
+button:hover{background:#33363a}
+nav button{text-align:left;display:flex;align-items:center;gap:14px;color:#c6cbd0}
+em{width:30px;text-align:center;font:600 19px monospace}
+[aria-pressed=true],[aria-pressed=true]:hover{color:var(--yellow);background:#353125;border-color:#5f5129}
+section{flex:1;min-width:0}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1px;margin:0}
+p,details{color:#adb5bf;margin:6px 0 22px}
+form,article{background:#222529;padding:clamp(16px,3vw,30px);border:1px solid var(--line);border-radius:18px;margin-bottom:20px}
+label{display:block;color:#cad0d8;font-size:14px;min-width:0}
+input,textarea,select{display:block;width:100%;margin-top:7px;background:#17191c;color:white;border-color:#454950;font-size:17px}
+input{padding-right:84px}
+span{display:block;position:relative}
+b{position:absolute;right:14px;top:15px;font-weight:500}
+#inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin:20px 0}
+#actions{display:flex;flex-wrap:wrap;gap:6px}
+.primary{flex:1;background:var(--yellow);color:#17191c}
+.primary:hover{background:#ffe27c}
+output{display:block;overflow-wrap:anywhere;background:#191c20;border-left:3px solid var(--yellow);border-radius:8px;padding:18px;margin-top:24px;font-variant-numeric:tabular-nums}
+output small{letter-spacing:2px;font-size:11px}
+strong{color:var(--yellow)}
+output strong{display:block;font-size:30px;margin-bottom:14px}
+output p,article p:last-child{margin-bottom:0}
+summary{cursor:pointer;font-size:14px}
+:focus-visible{outline:2px solid var(--yellow)}
+@media(max-width:780px){
+ main{display:block;padding-top:18px}
+ nav{grid-template-columns:1fr 1fr;margin-bottom:22px}
+ nav button{gap:4px;padding:6px 2px;font-size:clamp(12px,3.4vw,15px)}
+ em{font-size:15px;width:24px}
+ nav button:last-child{grid-column:span 2;justify-content:center}
+ header div{flex-wrap:wrap;gap:8px;padding-block:12px}
 }
