@@ -15,5 +15,7 @@ function berechneStrom() {
     const strom = spannung / widerstand;
 
     document.getElementById("ergebnis").textContent =
-        "Stromstärke: " + strom.toFixed(3) + " A";
+        "Stromstärke: " + strom.toLocaleString("de-DE", {
+    maximumFractionDigits: 3
+})
 }
