@@ -1,6 +1,6 @@
 const prefix='etoolbox:'+self.registration.scope+':'
-const version=prefix+'1'
-const files=['./','index.html','script.js','math.mjs','style.css','manifest.webmanifest','180.png','192.png','512.png']
+const version=prefix+'3'
+const files=['./','index.html','script.js','math.mjs','cables.mjs','cable-ui.mjs','cable-calc.mjs','report-docx.mjs','report-ui.mjs','style.css','manifest.webmanifest','180.png','192.png','512.png']
 self.oninstall=e=>e.waitUntil(caches.open(version).then(cache=>
   cache.addAll(files.map(path=>new Request(path,{cache:'reload'})))))
 self.onmessage=e=>{if(e.data==='activate')e.waitUntil(self.skipWaiting())}
