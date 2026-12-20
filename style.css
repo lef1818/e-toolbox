@@ -52,3 +52,16 @@ button:active {
     background-color: #343a44;
     border-color: #f5bd32;
 }
+/* Kachelanordnung */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+.tool-grid button {
+    min-height: 120px;
+    margin-bottom: 0;
+    box-sizing: border-box;
+}
