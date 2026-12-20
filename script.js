@@ -16,6 +16,6 @@ function berechneStrom() {
 
     document.getElementById("ergebnis").textContent =
         "Stromstärke: " + strom.toLocaleString("de-DE", {
-    maximumFractionDigits: 3
+    maximumFractionDigits: 3 + "A";
 })
 }
