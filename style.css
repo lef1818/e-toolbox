@@ -41,3 +41,35 @@ summary{cursor:pointer;font-size:14px}
  nav button:last-child{grid-column:span 2;justify-content:center}
  header div{flex-wrap:wrap;gap:8px;padding-block:12px}
 }
+.cable-form{padding:clamp(10px,2.4vw,25px)}
+.cable-form fieldset{margin:0 0 20px;padding:clamp(10px,2.4vw,18px);border:1px solid var(--line);border-radius:12px;min-width:0}
+.cable-form legend{padding:0 6px;font-weight:650;color:var(--yellow)}
+.cable-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px}
+.cable-form input{padding:10px}
+.cable-form select{min-width:0;padding:9px}
+.cable-form [name=id]{text-overflow:ellipsis}
+.source-card{margin-top:14px;padding:13px;border-radius:10px;background:#191c20}
+.source-card small{display:block;color:#aab4bf}
+.source-card dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.source-card dd{margin:0;font-size:1.04rem;font-weight:700}
+.source-card p,.cable-help,.cable-warning{font-size:.875rem;margin:10px 0}
+.cable-form a{color:var(--yellow)}
+.cable-check{display:flex;align-items:flex-start;gap:9px;margin:12px 0 4px;cursor:pointer}
+.cable-check input{flex:0 0 20px;width:20px;min-height:auto;height:20px;margin-top:1px;accent-color:var(--yellow)}
+.cable-check[hidden],.cable-form .manual[hidden],#cable-panel[hidden]{display:none}
+.cable-form .manual{display:contents}
+.cable-sketch{margin:12px 0 0;background:#191c20;border-radius:10px;padding:6px 10px 10px}
+.cable-sketch svg{display:block;width:100%;max-width:380px;margin:auto}
+.cable-sketch .wire{stroke:var(--yellow);stroke-width:1.5;fill:#332d22}
+.cable-sketch .metal{fill:none;stroke:#7b8998;stroke-width:1.5}
+.cable-sketch text{text-anchor:middle;dominant-baseline:middle;fill:#f5f6f7;font-size:8px}
+.cable-sketch figcaption{color:#adb5bf;font-size:12px;text-align:center}
+.cable-form>.primary{width:100%}
+.cable-form output:empty{display:none}
+.cable-route{margin-top:20px!important}
+.cable-route-actions{display:flex;flex-wrap:wrap;gap:6px}
+.cable-route-actions button,.segments button{border-color:var(--line)}
+.segments ol{padding-left:22px}
+.segments li{margin-bottom:5px}
+.segments .limit{color:var(--yellow)}
+.segments button{margin-left:8px;min-height:38px;padding:4px 8px;font-size:12px}

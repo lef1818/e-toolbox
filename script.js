@@ -1,3 +1,4 @@
+import {mountCable} from './cable-ui.mjs'
 import {tools,fields,prefixes,calculate,format} from './math.mjs'
 const $=s=>document.querySelector(s)
 const nav=$('nav'), form=$('form'), out=$('output')
@@ -5,7 +6,20 @@ let mode
 function choice(label,name,list){
   return `<label>${label}<select name="${name}">${list.map(v=>`<option>${v}</option>`).join('')}</select></label>`
 }
+const panel=$('#cable-panel')
 function render(i){
+  const showCable=i===tools.length
+  panel.hidden=!showCable
+  const navButtons=Array.from(nav.children)
+  navButtons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+  if(showCable){
+    $('h1').textContent='Leitungen'
+    $('#note').textContent='Faber-Kabeldaten und thermische Abschätzung mit nachvollziehbaren Faktoren.'
+    form.hidden=true
+    $('#reference').innerHTML=''
+    if(!panel.firstChild)mountCable(panel)
+    return
+  }
   const [name,,note,modes]=tools[i]||['Formelübersicht','','c = cos φ · U in V · I in A · R in Ω · L in m · A in mm² · ρ in Ω·mm²/m']
   Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
   $('h1').textContent=name
@@ -45,7 +59,7 @@ function solve(){
 }
 form.oninput=()=>{out.textContent='Eingaben geändert · Bitte neu berechnen.'}
 form.onsubmit=e=>{e.preventDefault();solve()}
-for(const [i,[name,icon]] of [...tools,['Formelübersicht','ƒ']].entries()){
+for(const [i,[name,icon]] of [...tools,['Leitungen','▤'],['Formelübersicht','ƒ']].entries()){
   const button=document.createElement('button')
   button.innerHTML=`<em>${icon}</em>${name}`
   button.onclick=()=>render(i)
