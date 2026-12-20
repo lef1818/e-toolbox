@@ -64,3 +64,12 @@ grid-template-columns: repeat(2, minmax(0, 1fr));    gap: 16px;
     margin-bottom: 0;
     box-sizing: border-box;
 }
+/* Optimierung für kleine Bildschirme */
+
+.tool-grid button {
+    padding: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: 15px;
+}
