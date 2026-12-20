@@ -1,3 +1,3 @@
 function ohmschesGesetz() {
-    alert("JavaScript funktioniert!");
+    document.getElementById("ohm-rechner").hidden = false;
 }

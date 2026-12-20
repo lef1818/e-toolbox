@@ -26,7 +26,22 @@
 
 </div>
 
-<script src="script.js"></script>
+<section id="ohm-rechner" hidden>
 
+    <h2>Ohmsches Gesetz</h2>
+
+    <label for="spannung">Spannung U (V)</label>
+    <input type="number" id="spannung" step="any">
+
+    <label for="widerstand">Widerstand R (Ω)</label>
+    <input type="number" id="widerstand" step="any">
+
+    <button onclick="berechneStrom()">
+        Berechnen
+    </button>
+
+    <p id="ergebnis"></p>
+
+</section>
 </body>
 </html>
