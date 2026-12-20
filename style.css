@@ -73,3 +73,60 @@ summary{cursor:pointer;font-size:14px}
 .segments li{margin-bottom:5px}
 .segments .limit{color:var(--yellow)}
 .segments button{margin-left:8px;min-height:38px;padding:4px 8px;font-size:12px}
+
+/* Mint & Petrol */
+:root{color-scheme:light;--bg:#f1f8f6;--surface:#fff;--line:#cbdcd7;--tint:#e2f2eb;--soft:#f4faf8;--ink:#172e2b;--muted:#4b625d;--yellow:#176453;--hover:#d1ede1;--button:#1b6454;--button-hover:#155344}
+body{background:var(--bg);color:var(--ink)}
+header{background:var(--surface)}
+header small,p,details,label,nav button,.source-card small,.cable-sketch figcaption{color:var(--muted)}
+main{padding-top:30px}
+nav button{background:var(--soft);border-color:var(--line)}
+nav button:hover,button:hover{background:var(--hover);color:var(--ink)}
+[aria-pressed=true],[aria-pressed=true]:hover{color:var(--yellow);background:var(--tint);border-color:var(--yellow)}
+form,article{background:var(--surface);box-shadow:0 12px 30px -24px var(--yellow)}
+input,textarea,select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.primary{background:var(--button);color:white}
+.primary:hover{background:var(--button-hover);color:white}
+output,.source-card,.cable-sketch{background:var(--tint)}
+.cable-sketch .wire{fill:var(--surface)}
+.cable-sketch .metal{stroke:var(--muted)}
+.cable-sketch text{fill:var(--ink)}
+@media(max-width:780px){
+ main{padding-top:16px}
+ nav{gap:6px;margin-bottom:16px}
+ nav button{min-height:44px;padding:5px 8px}
+ nav button:last-child{grid-column:auto;justify-content:initial}
+}
+.section-note{margin:10px 0 0;font-size:.875rem}
+.special-note{padding:9px 10px;background:var(--surface);border-radius:8px;color:var(--ink)}
+.cable-report{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,26px);margin-bottom:20px}
+.report-heading{background:none;border:0}
+.report-heading span,.report-kicker{color:var(--yellow);font-size:.78rem;letter-spacing:.08em;font-weight:750}
+.report-heading h2{color:var(--ink);font-size:clamp(1.3rem,4vw,1.75rem);letter-spacing:-.02em;margin:.2rem 0}
+.report-heading p{margin:0 0 1rem}
+.report-details{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.report-details summary{font-weight:680;color:var(--ink);padding:4px 0}
+.report-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px;background:transparent;border:0;box-shadow:none;padding:10px 0 0;margin:0}
+.report-fields input{padding:9px;min-width:0}
+.report-fields [aria-invalid=true]{outline:2px solid #954227}
+.report-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.report-toggle{border-color:var(--yellow);color:var(--yellow)}
+.report-actions :disabled{opacity:.52;cursor:not-allowed}
+.report-state{font-size:.86rem;margin:10px 0 0}
+.report-sheet{margin:12px 0 0;box-shadow:none;padding:clamp(10px,2.4vw,20px)}
+.report-overview{background:var(--tint);padding:clamp(12px,3vw,20px);border-radius:12px}
+.report-kicker,.report-project{margin:0}
+.report-overview h3{margin:0;font-size:clamp(1.5rem,5vw,2rem);letter-spacing:-.04em}
+.report-project{overflow-wrap:anywhere}
+.report-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:6px;margin-top:12px}
+.report-tile{background:var(--surface);border-radius:8px;padding:7px 9px}
+.report-tile small,.report-tile strong{display:block}
+.report-sheet h4{margin:18px 0 5px}
+.report-rows{margin:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.report-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-bottom:1px solid var(--line)}
+.report-row:last-child{border:0}
+.report-row dt,.report-row dd{padding:6px 8px;overflow-wrap:anywhere;margin:0;font-size:.88rem}
+.report-row dt{background:var(--soft);font-weight:650}
+.report-row a{display:block;color:var(--yellow)}
+.report-note{font-size:.82rem;margin:10px 0 0}
+@media(max-width:420px){.report-row{grid-template-columns:1fr}.report-tiles{grid-template-columns:1fr 1fr}.report-tile:last-child{grid-column:1 / -1}}

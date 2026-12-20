@@ -11,7 +11,7 @@ function render(i){
   const showCable=i===tools.length
   panel.hidden=!showCable
   const navButtons=Array.from(nav.children)
-  navButtons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+  navButtons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.tool)===i))
   if(showCable){
     $('h1').textContent='Leitungen'
     $('#note').textContent='Faber-Kabeldaten und thermische Abschätzung mit nachvollziehbaren Faktoren.'
@@ -21,7 +21,6 @@ function render(i){
     return
   }
   const [name,,note,modes]=tools[i]||['Formelübersicht','','c = cos φ · U in V · I in A · R in Ω · L in m · A in mm² · ρ in Ω·mm²/m']
-  Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
   $('h1').textContent=name
   $('#note').textContent=note
   form.hidden=!modes
@@ -30,7 +29,7 @@ function render(i){
       `<p>${j===5?'SI-Präfixe':label+' ('+u+')'}<br><strong>${s} = ${f}</strong></p>`).join('')}</article>`).join('')
   if(!modes)return
   $('#options').innerHTML=choice(i===5?'Einheit':'Berechnung','variant',modes.map(m=>m[0]))
-  const select=$('select')
+  const select=form.querySelector('select')
   function display(){
     mode=modes[select.selectedIndex]
     $('#inputs').innerHTML=[...mode[3]].map(k=>{
@@ -60,7 +59,9 @@ function solve(){
 form.oninput=()=>{out.textContent='Eingaben geändert · Bitte neu berechnen.'}
 form.onsubmit=e=>{e.preventDefault();solve()}
 for(const [i,[name,icon]] of [...tools,['Leitungen','▤'],['Formelübersicht','ƒ']].entries()){
+  if(name==='Schaltungen')continue
   const button=document.createElement('button')
+  button.dataset.tool=i
   button.innerHTML=`<em>${icon}</em>${name}`
   button.onclick=()=>render(i)
   nav.append(button)

@@ -1,5 +1,6 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
+from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler)
@@ -23,6 +24,7 @@ with sync_playwright() as pw:
                 page.click('.primary')
                 assert page.locator('output strong').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), w
+    assert page.get_by_role('button',name='Schaltungen',exact=False).count()==0
     page.get_by_role('button', name='Leitungen', exact=False).click()
     form = page.locator('.cable-form')
     def select(field, value):
@@ -47,8 +49,25 @@ with sync_playwright() as pw:
     check('confirm')
     submit()
     assert '891,2 A je Phase' in form.locator('output').inner_text()
+    report=page.locator('.cable-report')
+    report.get_by_text('Projektdaten ergänzen (optional)').click()
+    report.locator('[name=title]').fill('Offline-Muster')
+    report.locator('[name=required]').fill('890')
+    report.get_by_role('button',name='Vorschau anzeigen').click()
+    assert 'Rechnerisch erreicht' in report.locator('#word-preview').inner_text()
+    for w in [320,390,820]:
+        page.set_viewport_size(dict(width=w,height=844))
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), w
+    with page.expect_download() as downloaded:
+        report.get_by_role('button',name='Word herunterladen (.docx)').click()
+    with ZipFile(downloaded.value.path()) as archive:
+        assert archive.testzip() is None
+        doc=archive.read('word/document.xml').decode()
+        assert 'Offline-Muster' in doc and '891,2 A' in doc and 'Offen' in doc
+
     form.get_by_role('button',name='Berechneten Abschnitt merken').click()
     select('method','tray')
+    assert report.get_by_role('button',name='Word herunterladen (.docx)').is_disabled()
     assert 'Kein Faber-Grundwert' in form.locator('fieldset:not(.cable-route) .cable-help').inner_text()
     form.get_by_role('button',name='Ungeprüften Abschnitt merken').click()
     assert 'Kein Streckenwert' in form.locator('.segments').inner_text()

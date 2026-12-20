@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {cables} from './cables.mjs'
-import {catalogRating,ambientFactor,cableEstimate,bottleneck,installations} from './cable-calc.mjs'
+import {catalogRating,ambientFactor,cableEstimate,bottleneck,installations,sectionChoices} from './cable-calc.mjs'
 const read=id=>cables.find(c=>c.id===id)
 const cable=read('010083')
 const good={method:'air',count:'2',equal:'on',confirm:'on',basis:'catalog',kT:'1',kH:'0,8',kOther:'1',factorNote:'Projektprüfwert'}
@@ -20,7 +20,7 @@ test('Eindeutige Artikel, offizielle Links und plausible Werte',()=>{
   for(const c of cables){
     assert.match(c.url,new RegExp('^https://shop\\.faberkabel\\.de/.+/'+c.id+'\\.html$'))
     assert.match(c.sheet,/^https:\/\/shop\.faberkabel\.de\/out\/downloads\/uploads\/DE\/dbl_[a-z0-9]+\.pdf#page=\d+$/)
-    for (const x of [c.air,c.earth]) assert.ok(x===null||Number.isInteger(x)&&x>=5&&x<1000)
+    for (const x of [c.air,c.earth]) assert.ok(x===null||Number.isInteger(x)&&x>=5&&x<1500)
     assert.ok(c.section>0&&c.cores>0)
   }
 })
@@ -61,4 +61,26 @@ test('Maßgeblicher Abschnitt ist der schlechteste korrigierte Wert',()=>{
   assert.equal(bottleneck([a,b,c]),b)
   assert.equal(bottleneck([a,b,{total:null}]),null)
   assert.equal(bottleneck([]),null)
+})
+
+test('NSGAFÖU: Datenblattgrößen, Luftwerte und keine Erdverlegung',()=>{
+  assert.equal(read('050194').section,1.5)
+  assert.equal(read('050194').air,30)
+  assert.equal(read('050247').air,898)
+  assert.equal(read('050472').air,1250)
+  assert.equal(read('052684').air,1169)
+  const items=cables.filter(c=>c.type==='NSGAFÖU')
+  assert.equal(items.length,39)
+  for(const item of items) {
+    assert.equal(item.earth,null)
+    assert.throws(()=>cableEstimate(item,{...good,method:'earth',basis:'manual'}),/keine Erdverlegung/)
+  }
+})
+test('Querschnittsauswahl zeigt Kataloglücken ohne Rechenwerte zu erfinden',()=>{
+  const sizes=sectionChoices([35,400,500])
+  assert.deepEqual(sizes[0],[1.5,false])
+  assert.deepEqual(sizes.at(-1),[600,false])
+  assert.ok(sizes.some(([n,yes])=>n===500&&yes))
+  assert.equal(read('010141').air,747)
+  assert.equal(read('011379').earth,754)
 })

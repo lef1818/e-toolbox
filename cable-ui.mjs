@@ -1,5 +1,6 @@
+import {mountReport} from './report-ui.mjs'
 import {cables} from './cables.mjs'
-import {installations,catalogRating,ambientFactor,cableEstimate,bottleneck} from './cable-calc.mjs'
+import {installations,catalogRating,ambientFactor,cableEstimate,bottleneck,sectionChoices} from './cable-calc.mjs'
 import {format} from './math.mjs'
 const vde='https://www.dke.de/de/normen-standards/dokument?id=7161768&type=dke%7Cdokument'
 const lapp='https://www.lapp.com/de/de/produkte/eigenschaften-und-technologien/elektrische-eigenschaften/strombelastbarkeit/e/071001'
@@ -8,7 +9,7 @@ const thermal='https://webstore.iec.ch/en/publication/68118'
 const nums=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:2}).format(n)
 const safeAmps=n=>nums(Math.floor(n*100)/100)
 const link=(url,caption)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+caption+'</a>'
-const opt=(k,v=k)=>'<option value="'+k+'">'+v+'</option>'
+const opt=(k,v=k,disabled=false)=>'<option value="'+k+'"'+(disabled?' disabled':'')+'>'+v+'</option>'
 const select=(key,label,values)=>'<label>'+label+'<select name="'+key+'">'+values+'</select></label>'
 const input=(key,label,mode='decimal',value='')=>'<label>'+label+'<input autocomplete="off" name="'+key+'" inputmode="'+mode+'" value="'+value+'"></label>'
 const unique=arr=>[...new Set(arr)]
@@ -33,7 +34,7 @@ export function mountCable(host) {
     select('metal','Leitermaterial',opt('Cu','Kupfer (Cu)')+opt('Al','Aluminium (Al)'))+
     select('type','Kabeltyp','')+select('voltage','Nennspannung','')+
     select('cores','Aderzahl','')+select('section','Querschnitt je Ader','')+select('id','Ausführung / Faber-Artikel','')+
-    '</div><div class="source-card"></div></fieldset><fieldset><legend>02 · Verlegung</legend><div class="cable-grid">'+
+    '</div><p class="section-note">1,5 bis 600 mm². Nicht im Faber-Katalog belegte Größen sind ausgegraut.</p><div class="source-card"></div></fieldset><fieldset><legend>02 · Verlegung</legend><div class="cable-grid">'+
     select('method','Verlegeart',Object.entries(installations).map(([k,v])=>opt(k,v)).join(''))+
     select('count','Einzeladern parallel je Phase',opt('1','1×')+opt('2','2×')+opt('3','3×'))+
     select('layout','Anordnung der Einzeladern',opt('trefoil','Dreieck')+opt('flat','Flach nebeneinander'))+
@@ -49,14 +50,16 @@ export function mountCable(host) {
     '</div><p class="cable-help"></p><label class="cable-check"><input type="checkbox" name="confirm">Grundwert, Verlegebedingungen und Faktoren passen zu diesem Fall. Kein Faktor wurde doppelt angesetzt.</label></fieldset>'+
     '<button class="primary" type="submit">Strombelastbarkeit berechnen</button><output aria-live="polite"></output>'+
     '<fieldset class="cable-route"><legend>04 · Engpass der Strecke</legend><p class="cable-help">Jeden tatsächlich vorhandenen Abschnitt aufnehmen. Sind alle geprüft, zählt der kleinste korrigierte Wert. Ein offener Abschnitt sperrt das Gesamtergebnis.</p><div class="cable-route-actions"><button type="button" class="save-segment">Berechneten Abschnitt merken</button><button type="button" class="open-segment">Ungeprüften Abschnitt merken</button></div><div class="segments" aria-live="polite"></div></fieldset>'+
-    '<p class="cable-warning">Thermische Abschätzung, keine Freigabe zur Dimensionierung. Spannungsfall, Überlast- und Kurzschlussschutz sowie Anschlussbedingungen separat prüfen. Bei unklarer Stromaufteilung oder fehlenden Kennwerten nicht als Bemessungswert verwenden.</p></form>'
+    '<p class="cable-warning">Thermische Abschätzung, keine Freigabe zur Dimensionierung. Spannungsfall, Überlast- und Kurzschlussschutz sowie Anschlussbedingungen separat prüfen. Bei unklarer Stromaufteilung oder fehlenden Kennwerten nicht als Bemessungswert verwenden.</p></form><section class="cable-report" aria-label="Word-Ergebnisblatt"></section>'
   const form=host.querySelector('form'),e=form.elements
   const get=selector=>host.querySelector(selector)
-  let cable, currentMethod, lastResult, sectionNumber=0; const segments=[]
+  let cable, currentMethod, lastResult, snapshot=null, sectionNumber=0; const segments=[]
+  const syncReport=mountReport(get('.cable-report'))
   function set(key,values) {
     const field=e[key], previous=field.value
-    field.innerHTML=values.map(([k,label])=>opt(k,label)).join('')
-    if(values.some(([k])=>String(k)===previous))field.value=previous
+    field.innerHTML=values.map(([k,label,disabled])=>opt(k,label,disabled)).join('')
+    const active=values.find(([k,,disabled])=>!disabled&&String(k)===previous) ?? values.find(([, ,disabled])=>!disabled)
+    if(active)field.value=String(active[0])
   }
   function catalog(field) {
     let list=cables.filter(r=>r.level===e.level.value&&r.metal===e.metal.value)
@@ -65,7 +68,7 @@ export function mountCable(host) {
     ]) {
       const vals=unique(list.map(x=>x[values]))
       if (key==='cores'||key==='section') vals.sort((a,b)=>a-b)
-      if(!field||field!==key) set(key,vals.map(val=>[val,label?label(val):val]))
+      if(field!==key) set(key,key==='section' ? sectionChoices(vals).map(([n,available])=>[n,label(n)+(available?'':' · nicht im Katalog'),!available]) : vals.map(val=>[val,label?label(val):val]))
       list=list.filter(r=>String(r[values])===e[key].value)
     }
     set('id',list.map(r=>[r.id,r.spec+' · Art. '+r.id+(r.air===null&&r.earth===null?' · ohne Amperewerte':'')]))
@@ -74,6 +77,7 @@ export function mountCable(host) {
   function route(){
     const out=get('.segments')
     out.replaceChildren()
+    syncReport(snapshot,segments)
     const result=bottleneck(segments)
     if(!segments.length)return
     const list=document.createElement('ol')
@@ -111,6 +115,9 @@ export function mountCable(host) {
   get('.open-segment').onclick=()=>remember(true)
   function update(onChange='') {
     if(!cable)return
+    const special=cable.type==='NSGAFÖU'
+    for(const option of e.method.options) option.disabled=special&&['earth','earthduct'].includes(option.value)
+    if(e.method.selectedOptions[0]?.disabled)e.method.value='air'
     if(currentMethod!==e.method.value) {
       currentMethod=e.method.value
       e.temperature.value=currentMethod==='air'?'30':currentMethod==='earth'?'20':''
@@ -129,7 +136,8 @@ export function mountCable(host) {
     get('.source-card').innerHTML='<div><strong>'+cable.type+' · '+cable.spec+'</strong><small>Faber · Art. '+cable.id+' · Ausgabe '+cable.edition+'</small></div>'+
       '<dl><div><dt>Luft · 30 °C</dt><dd>'+rating(cable.air)+'</dd></div><div><dt>Erde · 20 °C</dt><dd>'+rating(cable.earth)+'</dd></div></dl>'+
       '<p>'+link(cable.url,'Faber-Artikel öffnen')+' · '+link(cable.sheet,'Datenblatt · Tabellenzeile nach Artikelnummer')+'</p>'+
-      '<small>Referenzwerte laut Datenblatt, nicht automatisch auf Rinne, Wand oder Rohr übertragbar.</small>'
+      '<small>Referenzwerte laut Datenblatt, nicht automatisch auf Rinne, Wand oder Rohr übertragbar.</small>'+
+      (special?'<p class="special-note">Für trockene Räume. Laut Faber in Schaltanlagen und Verteilern bis 1 kV kurzschluss- und erdschlusssicher. Der Luftwert ist eine Dauerstromangabe, kein Kurzschlussnachweis.</p>':'')
     const spacing=Number(e.spacing.value.trim().replace(',','.'))
     get('.cable-sketch').innerHTML=svgDraw(count,e.layout.value,method,spacing>0?spacing:0,multi)+
       '<figcaption>Prinzipdarstellung · kein Verlegeplan · '+count+' × '+nums(cable.section)+' mm² = '+nums(count*cable.section)+' mm² je Leiterposition</figcaption>'
@@ -150,17 +158,23 @@ export function mountCable(host) {
       if(['level','metal','type','voltage','cores','section','id'].includes(name))catalog(name)
       e.confirm.checked=false;e.equal.checked=false
       update(name)
+      invalidate()
     })
+  }
+  function invalidate(){
+    lastResult=null; snapshot=null
+    get('output').textContent=''
+    syncReport(null,segments)
   }
   form.oninput=event=>{
     if(!['confirm','equal'].includes(event.target.name))e.confirm.checked=false
-    lastResult=null
-    get('output').textContent=''
+    invalidate()
   }
   form.onsubmit=event=>{
     event.preventDefault()
     if(!cable)return
     const out=get('output')
+    invalidate()
     try{
       const data=Object.fromEntries(new FormData(form))
       if(e.count.disabled)data.count='1'
@@ -169,6 +183,8 @@ export function mountCable(host) {
       if(!String(data.temperature??'').trim()||!Number.isFinite(Number(data.temperature.replace(',','.'))))throw Error('Umgebungs- oder Bodentemperatur angeben.')
       const r=cableEstimate(cable,data)
       lastResult=r
+      snapshot={cable,result:r,data:{...data,installation:installations[data.method]}}
+      syncReport(snapshot,segments)
       out.innerHTML='<small>THERMISCHE ABSCHÄTZUNG</small><strong>'+safeAmps(r.total)+' A je Phase</strong><p>'+
         safeAmps(r.perCable)+' A je Kabel · '+r.count+' × '+nums(cable.section)+' mm² · '+nums(r.totalSection)+' mm² gesamt je Phase</p><p>'+
         nums(r.base)+' A × '+format(r.kT)+' × '+format(r.kH)+' × '+format(r.kOther)+' × '+r.count+'</p>'+

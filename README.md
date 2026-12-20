@@ -38,3 +38,9 @@ Der Katalog trennt Luft bei 30 °C und Erde bei 20 °C. Keine Übertragung auf W
 Pro Einzelader gilt in dieser Abschätzung: Grundwert × Temperaturfaktor × Häufungsfaktor × weitere Faktoren. Mehrere Einzeladern pro Phase werden erst bei bestätigter gleichmäßiger Stromaufteilung addiert. Die Eingaben für Abstand, Anzahl, Ebenen und Lage dokumentieren die Anordnung und ersetzen nicht den fachlich ermittelten Faktor. Der Gesamtquerschnitt ist eine Anzeige, keine Grundlage zur Auswahl einer anderen Tabellenzeile.
 
 Für mehrere Verlegeabschnitte derselben Kabelausführung und Anzahl zählt das Minimum der korrigierten Werte. Ungeprüfte Abschnitte blockieren den Streckenwert. Die Liste ist eine vorübergehende Projektberechnung und wird beim Neuladen nicht gespeichert. Keine normgerechte Dimensionierungsfreigabe; Spannungsfall, Schutz, Störfälle und Hersteller-/Anschlussbedingungen sind separat zu prüfen. Ringberechnung ist nicht enthalten.
+
+### Ergebnisblatt als Word-Datei
+
+Nach einer erfolgreichen Leitungsberechnung lassen sich Projektdaten, Ergebnisvorschau und ein bearbeitbares Word-Ergebnisblatt (.docx) direkt in der App nutzen, auch offline. Enthalten sind Eingangsdaten, Berechnung, Faber-Links und erfasste Streckenabschnitte. Der optionale Vergleich gilt nur für den aktuellen Abschnitt; Spannungsfall und Abschaltbedingungen bleiben separat nachzuweisen.
+
+NSGAFÖU ergänzt den Faber-Katalog für 1,8/3 und 3,6/6 kV mit belegten Größen bis 500 mm². Kataloglücken bis 600 mm² sind in der Auswahl deaktiviert; Erdverlegung wird für NSGAFÖU nicht berechnet.

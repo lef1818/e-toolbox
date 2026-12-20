@@ -8,6 +8,10 @@ export const installations = {
   earth: 'Direkt im Erdreich',
   earthduct: 'Im Erdschutzrohr'
 }
+export const sectionChoices = (available) => {
+  const scale=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300,400,500,600]
+  return [...new Set([...scale,...available])].sort((a,b)=>a-b).map(section=>[section,available.includes(section)])
+}
 export function catalogRating(cable, method) {
   return ['air','earth'].includes(method) ? cable?.[method] ?? null : null
 }
@@ -24,6 +28,7 @@ function number(raw, label, min, max) {
   return n
 }
 export function cableEstimate(cable, raw) {
+  if(cable.type==='NSGAFÖU'&&['earth','earthduct'].includes(raw.method))throw Error('NSGAFÖU: Faber nennt trockene Räume; keine Erdverlegung berechnen.')
   const count=number(raw.count,'Anzahl Parallelkabel',1,3)
   if(!Number.isInteger(count)||!Object.hasOwn(installations,raw.method))throw Error('Verlegung und Anzahl wählen.')
   if(count>1&&cable.cores!==1)throw Error('Parallelrechnung nur für Einzeladern.')
